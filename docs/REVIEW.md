@@ -1,6 +1,6 @@
 # Independent evidence review
 
-Open **Verify evidence** and select a downloaded JSON bundle. The local server performs verification in memory. A recipient can also use this command in a checkout with dependencies installed, disconnected from the network.
+Open **Verify evidence** and select a downloaded JSON bundle. The static reviewer verifies imports in the browser. The full local app verifies imports on its loopback server in memory. A recipient can also use this command in a checkout with dependencies installed, disconnected from the network.
 
 ```sh
 node src/review.cjs public/historical.json

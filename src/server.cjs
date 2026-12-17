@@ -8,6 +8,7 @@ const {
   identity,
   requestFor,
 } = require('./verification.cjs')
+const maximumBodyBytes = 150000
 const types = {
   html: 'text/html',
   css: 'text/css',
@@ -42,7 +43,7 @@ function server(store = open()) {
   let reset = 0,
     count = 0,
     lookups = 0
-  return http.createServer(async (req, res) => {
+  async function handleRequest(req, res) {
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'",
@@ -75,6 +76,15 @@ function server(store = open()) {
         req.headers['content-type'] !== 'application/json'
       )
         return send(403, { error: 'Access denied' })
+      // Deny capture before reading a request body or invoking a handler.
+      if (req.url === '/api/capture') {
+        res.setHeader('Connection', 'close')
+        return send(403, { error: 'Operator terminal required.' })
+      }
+      if (Number(req.headers['content-length']) > maximumBodyBytes) {
+        res.setHeader('Connection', 'close')
+        return send(413, { error: 'Request body too large.' })
+      }
       if (Date.now() > reset) {
         reset = Date.now() + 60000
         count = 0
@@ -83,9 +93,13 @@ function server(store = open()) {
       if (++count > 120) return send(429, { error: 'Please wait one minute.' })
       let n = 0,
         parts = []
-      for await (const p of req) {
+      for await (const p of req.iterator({ destroyOnReturn: false })) {
         n += p.length
-        check(n < 150000)
+        if (n > maximumBodyBytes) {
+          res.setHeader('Connection', 'close')
+          send(413, { error: 'Request body too large.' })
+          return
+        }
         parts.push(p)
       }
       const body = JSON.parse(Buffer.concat(parts))
@@ -99,8 +113,6 @@ function server(store = open()) {
         return send(200, await resolve(body.uri))
       }
       if (req.url === '/api/create') return send(201, store.create(body))
-      if (req.url === '/api/capture')
-        return send(403, { error: 'Operator terminal required.' })
       check(uuid.test(body.id))
       if (req.url === '/api/read') return send(200, store.read(body.id))
       if (req.url === '/api/edit')
@@ -129,7 +141,15 @@ function server(store = open()) {
           messages[req.url] || 'Request rejected. Check the link or input.',
       })
     }
-  })
+  }
+  return http.createServer(
+    {
+      headersTimeout: 10000,
+      requestTimeout: 20000,
+      connectionsCheckingInterval: 1000,
+    },
+    handleRequest,
+  )
 }
 module.exports = { server }
 if (require.main === module) server().listen(4173, '127.0.0.1')

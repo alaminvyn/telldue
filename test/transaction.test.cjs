@@ -30,8 +30,16 @@ test('offline six signed slots, competing submissions, restart, idempotent final
       return now
     }
   }
-  const verifier = isolated('verification', require, Clock, (s) =>
-    s.replace('0x5Ed3176045F68617B0958a61ac1868875C98C14d', signer.address),
+  const rules = isolated('evidence-rules', require, Clock, (source) =>
+    source.replace(
+      '0x5Ed3176045F68617B0958a61ac1868875C98C14d',
+      signer.address,
+    ),
+  )
+  const verifier = isolated(
+    'verification',
+    (name) => (name === './evidence-rules.cjs' ? rules : require(name)),
+    Clock,
   )
   const { open } = isolated(
     'store',

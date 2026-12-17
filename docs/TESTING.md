@@ -13,3 +13,11 @@ Run npm run test:ui with the local preview and Chrome installed. Headless Chrome
 Run npm run test:agreement for the disposable SQLite test with public HTTPS lookups. Two fresh Chrome profiles reached AGREED with separate signatures. The HTTP capture request returned 403. No new live proof was requested in development. The integrated operator still requires separately authorized live validation.
 
 [Desktop](desktop.png) · [Mobile](mobile.png) · [Desktop review](desktop-review.png) · [Mobile review](mobile-review.png)
+
+## Static reviewer validation
+
+Build with `npm run build:reviewer`. Run `npm run test:reviewer` with Chrome installed. The test starts a static-only server and exercises 320, 390 and 1440 pixel layouts, keyboard navigation, proof inspection and JSON import. With the browser offline after the page assets load, valid evidence verifies, tampered and malformed evidence fail, and a five-proof bundle remains unresolved. The historical bundle reproduces shortfall with zero net engagement. This test checks that no API request occurs.
+
+A private export can optionally be provided as a command-line argument. The Stage 06 export matched the Node verifier and rejected a swapped participant confirmation. The export was used locally and is excluded from the repository and static distribution.
+
+[Static desktop screenshot](static-reviewer-desktop.png) · [Static mobile screenshot](static-reviewer-mobile.png)

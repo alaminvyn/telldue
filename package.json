@@ -12,7 +12,9 @@
     "capture": "node src/operator.cjs",
     "build": "node src/build.cjs",
     "test:ui": "node test/browser.cjs",
-    "test:agreement": "node test/signing.cjs"
+    "test:agreement": "node test/signing.cjs",
+    "build:reviewer": "node reviewer/build.cjs",
+    "test:reviewer": "node test/static-reviewer.cjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",
@@ -21,6 +23,9 @@
     "tslib": "2.8.1"
   },
   "devDependencies": {
+    "@noble/hashes": "1.8.0",
+    "@noble/secp256k1": "2.3.0",
+    "esbuild": "0.28.2",
     "playwright-core": "1.66.0",
     "prettier": "3.10.3"
   },
