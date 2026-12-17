@@ -8,6 +8,8 @@ Telldue measures three public Bluesky deliverables twice. Both participants appr
 
 ## Static reviewer
 
+[Live reviewer](https://telldue.pages.dev/) · [Verified historical result](https://telldue.pages.dev/#exercise) · [Download historical evidence JSON](https://telldue.pages.dev/historical.json)
+
 ```sh
 npm ci
 npm run build:reviewer

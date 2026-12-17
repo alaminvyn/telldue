@@ -1,6 +1,6 @@
 # Local validation report
 
-The Node 24 suite passed 16 tests. Run npm test for the offline checks.
+Run `npm test` for the Node 24 offline checks, including landing-card regressions for completed, shortfall, incomplete and invalid evidence.
 
 - The historical six-proof bundle verified against the production signer. Altered counters, missing and negative counts, wrong signature, request, selector, identity, time and context failed verification.
 - Replay, excessive spread and incomplete evidence tests passed. Synthetic counters exercise completed. Genuine historical evidence exercises shortfall.
@@ -10,9 +10,15 @@ The Node 24 suite passed 16 tests. Run npm test for the offline checks.
 
 Run npm run test:ui with the local preview and Chrome installed. Headless Chrome passed 1440×960 and 390×844 checks for navigation, reduced motion, active animation, keyboard focus, basic labels, horizontal overflow, valid and invalid import, proof review and the agreement builder. These are spot checks. Full assistive technology and cross-browser coverage remain open.
 
-Run npm run test:agreement for the disposable SQLite test with public HTTPS lookups. Two fresh Chrome profiles reached AGREED with separate signatures. The HTTP capture request returned 403. No new live proof was requested in development. The integrated operator still requires separately authorized live validation.
+Run npm run test:agreement for the disposable SQLite test with public HTTPS lookups. Two fresh Chrome profiles reached AGREED with separate signatures. The HTTP capture request returned 403. This disposable test performs no capture.
 
 [Desktop](desktop.png) · [Mobile](mobile.png) · [Desktop review](desktop-review.png) · [Mobile review](mobile-review.png)
+
+## Integrated local validation
+
+Stage 06 used two separate browser signing identities and the private operator to capture three genuine opening and three genuine closing proofs. Independent verification checked both confirmations and all six signed measurements. The campaign reconciled to shortfall with net engagement of 0 against a target of +1. The SQLite ledger retained all six unique slots across a restart and rejected replay. The exported bundle matched stored evidence and verified after reimport in a fresh browser profile. An HTTP capture request returned 403.
+
+Stage 06 evidence remains private. The public reviewer includes the separate [historical test bundle](../public/historical.json).
 
 ## Static reviewer validation
 

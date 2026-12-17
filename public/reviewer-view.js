@@ -62,8 +62,10 @@ function title(kicker, name, description = '') {
     '</p></section>'
   )
 }
-function historical() {
-  return fetch('/historical.json').then((r) => r.json())
+async function historical() {
+  const response = await fetch('/historical.json')
+  if (!response.ok) throw Error('Historical evidence unavailable')
+  return response.json()
 }
 function ribbons() {
   const path = (start, end) =>
@@ -99,10 +101,19 @@ function ribbons() {
   )
 }
 async function home(v) {
-  const demo = await historical(),
-    result = await reviewEvidence(demo)
+  let result
+  try {
+    const reviewed = await reviewEvidence(await historical())
+    if (reviewed.historical) result = reviewed
+  } catch {
+    // Keep the landing page usable when historical evidence cannot be verified.
+  }
   if (v !== view) return
-  const opening = result.rows
+  const complete = result?.decision === 'completed'
+  const shortfall = result?.decision === 'shortfall'
+  const decided = complete || shortfall
+  const status = complete ? 'Completed' : shortfall ? 'Shortfall' : 'Unresolved'
+  const opening = (result?.rows ?? [])
     .filter((r) => r.phase === 'opening')
     .sort((a, b) => a.index - b.index)
   app.innerHTML = `<section class="hero"><div class="pitch"><div class="eyebrow"><i></i> Sponsorship reconciliation</div>
@@ -110,11 +121,11 @@ async function home(v) {
  <p>${reviewerOnly ? 'Verify a historical campaign or import signed evidence. This reviewer checks proofs in your browser.' : 'Agree on a target. Measure real Bluesky engagement. Give both sides a signed record of what changed.'}</p>
  <div class="actions">${reviewerOnly ? link('#review', 'Verify a bundle <span>↗</span>') : link('#new', 'Create campaign <span>↗</span>')}${link('#exercise', 'Explore evidence <span>→</span>', 'textlink')}</div>
  </div><div class="art">${ribbons()}
- <div class="feeds">${opening.map((r, i) => `<a class="feed" href="#exercise/${i}"><b>0${i + 1}</b><div>Post 0${i + 1}<small>${fmt(r.likeCount)} likes</small></div><i></i></a>`).join('')}</div>
+ <div class="feeds">${opening.map(({ index, likeCount }) => `<a class="feed" href="#exercise/${index}"><b>0${index + 1}</b><div>Post 0${index + 1}<small>${fmt(likeCount)} likes</small></div><i></i></a>`).join('')}</div>
  <a class="receipt" href="#exercise"><div class="split"><img src="/logo-light.svg" width="36" alt=""><small>HISTORICAL TEST</small></div>
  <h2>Campaign<br>statement</h2>
- <div class="ledger"><div>Signed proofs<b>${result.rows.length} / 6</b></div><div>Net engagement<b>${result.net}</b></div><div>Target<b>+${result.goal}</b></div></div>
- <div class="split seal"><strong>Shortfall</strong><span>↗</span></div></a>
+ <div class="ledger"><div>Signed proofs<b>${result?.rows.length ?? 0} / 6</b></div><div>Net engagement<b>${decided ? esc(result.net) : '—'}</b></div><div>Target<b>${decided ? '+' + fmt(result.goal) : '—'}</b></div></div>
+ <div class="split seal"><strong>${status}</strong><span>↗</span></div></a>
  <div class="artcaption">THREE POSTS &nbsp; / &nbsp; TWO WINDOWS &nbsp; / &nbsp; ONE OUTCOME</div></div></section>
  <section class="strip"><span>Evidence by <b>Primus zkTLS</b></span><span>Source <b>Bluesky AppView</b></span><span>Review <b>Wallet-free</b></span></section>
  <section class="below"><h2>One record for both sides.</h2>${steps()}</section>`
