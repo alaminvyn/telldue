@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "schema": "telldue.per-post-campaign.v1",
+    "status": "test-only",
+    "parties": {
+      "brand": "Test sponsor (fictional)",
+      "creator": "Test creator (fictional)",
+      "commercialAgreement": false
+    },
+    "source": {
+      "endpoint": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts",
+      "method": "GET",
+      "observation": "single-post public AppView"
+    },
+    "posts": [
+      {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4nsllwo622v",
+        "cid": "bafyreifo2mflkxwztnzm3d5ltx4ieuzz4odndavxvxudihzcpcp7cuss6u",
+        "authorDid": "did:plc:z72i7hdynmk6r22z27h6tvur"
+      },
+      {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4pwhcnzok2b",
+        "cid": "bafyreieulnq7mrzuextxkdy2endsnevzob6hiiuy3d53jmhdh5uagbicri",
+        "authorDid": "did:plc:z72i7hdynmk6r22z27h6tvur"
+      },
+      {
+        "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e",
+        "cid": "bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea",
+        "authorDid": "did:plc:z72i7hdynmk6r22z27h6tvur"
+      }
+    ],
+    "windowsUtc": {
+      "opening": {
+        "startInclusive": "2026-12-17T05:55:53.680Z",
+        "endExclusive": "2026-12-17T05:56:48.680Z"
+      },
+      "closing": {
+        "startInclusive": "2026-12-17T05:57:08.680Z",
+        "endExclusive": "2026-12-17T05:58:03.680Z"
+      }
+    },
+    "metrics": [
+      "likeCount",
+      "repostCount"
+    ],
+    "rule": {
+      "formula": "sum-closing-minus-opening",
+      "minimumNet": 1,
+      "pass": "complete",
+      "fail": "follow-up",
+      "missing": "unresolved"
+    },
+    "maximumPhaseSpreadMs": 45000
+  },
+  "confirmations": {},
+  "proofs": [
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4nsllwo622v",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreifo2mflkxwztnzm3d5ltx4ieuzz4odndavxvxudihzcpcp7cuss6u\",\"likeCount\":\"969\",\"repostCount\":\"157\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4nsllwo622v\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797486957594,
+      "additionParams": "{\"phase\":\"opening\",\"expiresMs\":1797487008680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreifo2mflkxwztnzm3d5ltx4ieuzz4odndavxvxudihzcpcp7cuss6u\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4nsllwo622v\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"f85891d5-434b-48d9-a036-770aaf2ec710\"}",
+      "signatures": [
+        "0x5da484c8f3bd5917b4f7106bf9b9d1e1b0b2223cd9b4568df46ab2e3895e6dc8599e274794319a0094757d2ccd1e3a6dcdb5ab3022969018e67b046ed4e509811b"
+      ]
+    },
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4pwhcnzok2b",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreieulnq7mrzuextxkdy2endsnevzob6hiiuy3d53jmhdh5uagbicri\",\"likeCount\":\"11787\",\"repostCount\":\"3578\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4pwhcnzok2b\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797486961756,
+      "additionParams": "{\"phase\":\"opening\",\"expiresMs\":1797487008680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreieulnq7mrzuextxkdy2endsnevzob6hiiuy3d53jmhdh5uagbicri\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4pwhcnzok2b\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"ba75c1ce-7903-46b2-bf3c-b57b53877a66\"}",
+      "signatures": [
+        "0xc3e254fa3d3589d5ab2810b0aa5d70632742b7fa6a95c56de22352fd983c40f819988af5c31788aca946d5dcbacbbf898b257631758fe5c613b11c4fc0d1b2101b"
+      ]
+    },
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4sllz2yc22e",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea\",\"likeCount\":\"964\",\"repostCount\":\"211\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797486965369,
+      "additionParams": "{\"phase\":\"opening\",\"expiresMs\":1797487008680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"0ed08be7-bc56-4888-ad97-6718eb780ba4\"}",
+      "signatures": [
+        "0x7fbd09079a07cb776b51bfdcb6dd5f4910f7c3e6aa79996b32089bb69db624aa19d42314e15e54a7892929bc9a616a2292cc4376a4d4ffaed01f55b91938da731b"
+      ]
+    },
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4nsllwo622v",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreifo2mflkxwztnzm3d5ltx4ieuzz4odndavxvxudihzcpcp7cuss6u\",\"likeCount\":\"969\",\"repostCount\":\"157\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4nsllwo622v\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797487032561,
+      "additionParams": "{\"phase\":\"closing\",\"expiresMs\":1797487083680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreifo2mflkxwztnzm3d5ltx4ieuzz4odndavxvxudihzcpcp7cuss6u\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4nsllwo622v\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"6f46fd4a-e5a0-4481-99f0-2abc75e7bfc8\"}",
+      "signatures": [
+        "0x3a4eca51ab87ff6a888b223591a54e8797b68cd29a67f40b716661df9f41dbc57cbbbbb29ab03f2eb94721d4874f4d0a8b790126c7c700974e0dcf7822073a7c1c"
+      ]
+    },
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4pwhcnzok2b",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreieulnq7mrzuextxkdy2endsnevzob6hiiuy3d53jmhdh5uagbicri\",\"likeCount\":\"11787\",\"repostCount\":\"3578\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4pwhcnzok2b\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797487036256,
+      "additionParams": "{\"phase\":\"closing\",\"expiresMs\":1797487083680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreieulnq7mrzuextxkdy2endsnevzob6hiiuy3d53jmhdh5uagbicri\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4pwhcnzok2b\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"b54bc6e2-5be8-4c2c-b17b-7fbb1c1fc5b8\"}",
+      "signatures": [
+        "0x802e9d7517de0afb3dfc2f00df9c949f95033b7a1f76cf20bd64156fa5ca6c72476184ab8538dcfa838c99cea626b054d713b5af97ec65d1a2f57962b8303cd71c"
+      ]
+    },
+    {
+      "recipient": "0x0000000000000000000000000000000000000000",
+      "request": {
+        "url": "https://public.api.bsky.app/xrpc/app.bsky.feed.getPosts?uris=at%3A%2F%2Fdid%3Aplc%3Az72i7hdynmk6r22z27h6tvur%2Fapp.bsky.feed.post%2F3n4sllz2yc22e",
+        "header": "",
+        "method": "GET",
+        "body": ""
+      },
+      "reponseResolve": [
+        {
+          "keyName": "uri",
+          "parseType": "",
+          "parsePath": "$.posts[0].uri"
+        },
+        {
+          "keyName": "cid",
+          "parseType": "",
+          "parsePath": "$.posts[0].cid"
+        },
+        {
+          "keyName": "authorDid",
+          "parseType": "",
+          "parsePath": "$.posts[0].author.did"
+        },
+        {
+          "keyName": "likeCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].likeCount"
+        },
+        {
+          "keyName": "repostCount",
+          "parseType": "",
+          "parsePath": "$.posts[0].repostCount"
+        }
+      ],
+      "data": "{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea\",\"likeCount\":\"964\",\"repostCount\":\"211\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e\"}",
+      "attConditions": "[{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].uri\",\"reveal_id\":\"uri\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].cid\",\"reveal_id\":\"cid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].author.did\",\"reveal_id\":\"authorDid\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].likeCount\",\"reveal_id\":\"likeCount\"},{\"op\":\"REVEAL_STRING\",\"field\":\"$.posts[0].repostCount\",\"reveal_id\":\"repostCount\"}]",
+      "timestamp": 1797487039717,
+      "additionParams": "{\"phase\":\"closing\",\"expiresMs\":1797487083680,\"algorithmType\":\"proxytls\",\"post\":{\"authorDid\":\"did:plc:z72i7hdynmk6r22z27h6tvur\",\"cid\":\"bafyreienbzvdh6xuzkpkx6pwztbesw22vimz6xeckwunfspjvvzz4ojgea\",\"uri\":\"at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3n4sllz2yc22e\"},\"purpose\":\"telldue.capture.v1\",\"manifestSha256\":\"38ea68af4a0653fef879b8f426f0e813f8a76ff6cbe15805d09a7e984022de84\",\"nonce\":\"ed38b710-c3d9-40a1-bc4e-7cf58e96cb84\"}",
+      "signatures": [
+        "0x609abe432fd472f9a1990c9c519f88fe32761030e9e161d9e30736d01b82ca780186540bf270f6e15941d7bda0399a31b535ac98088098b9851c8242e32bbe111c"
+      ]
+    }
+  ]
+}

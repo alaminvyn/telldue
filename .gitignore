@@ -1,0 +1,10 @@
+
+/.env.local
+.env*
+stage04*/
+node_modules/
+.local/
+*.sqlite*
+dist/
+*.log
+.DS_Store
