@@ -45,12 +45,29 @@ async function operate() {
   check(
     !process.stdin.isTTY && digest(m) === version && !c.reserved && !c.failed,
   )
+  check(require('@primuslabs/zktls-core-sdk/package.json').version === '0.3.9')
+  const window = m.windowsUtc[phase]
+  check(
+    (phase === 'opening'
+      ? ['AGREED', 'OPENING_CAPTURE']
+      : ['ACTIVE', 'CLOSING_CAPTURE']
+    ).includes(c.state) &&
+      Date.now() >= Date.parse(window.startInclusive) &&
+      Date.now() < Date.parse(window.endExclusive),
+  )
   const file = fs.lstatSync('.env.local')
   check(
     file.isFile() &&
       file.uid === process.getuid() &&
       (file.mode & 0o777) === 0o600 &&
       file.nlink === 1,
+  )
+  check(
+    (fs.lstatSync('.').mode & 0o077) === 0 &&
+      fs
+        .readFileSync('.gitignore', 'utf8')
+        .split(/\r?\n/)
+        .includes('/.env.local'),
   )
   const { PRIMUS_APP_ID: app, PRIMUS_APP_SECRET: secret } = parseEnv(
     fs.readFileSync('.env.local', 'utf8'),
