@@ -77,7 +77,7 @@ function remember(id, info) {
 async function keysPanel() {
   const { publicKey } = await signingKey()
   return (
-    '<section class="keybox"><b>Your browser signing key</b><p>Share this public key with the other participant. Keep this browser profile to sign. Clearing site data removes your private key.</p><code>' +
+    '<section class="keybox"><b>Your public signing key</b><p>Share this public key with the other participant. Sign from this same browser profile. Clearing site data deletes the private key.</p><code>' +
     publicKey +
     '</code><button id="copyKey" class="secondary">Copy public key</button></section>'
   )
@@ -92,7 +92,7 @@ async function campaigns() {
   const list = Object.entries(saved())
   app.innerHTML =
     title(
-      'This browser',
+      '',
       'Campaigns',
       'Open a saved agreement or share your public signing key.',
     ) +
@@ -106,7 +106,7 @@ async function campaigns() {
           'item',
         ),
       )
-      .join('') || '<p>There are no saved campaigns in this browser.</p>') +
+      .join('') || '<p>No campaigns saved in this browser.</p>') +
     '</section>' +
     (await keysPanel())
   bindKey()
@@ -120,7 +120,7 @@ async function builder(c) {
     now = Date.now()
   app.innerHTML =
     title(
-      'Agreement builder',
+      '',
       m ? 'Revise agreement' : 'New campaign',
       'Select three public posts. Both participants must sign the same terms before capture.',
     ) +
@@ -138,12 +138,12 @@ async function builder(c) {
  <p>The creator can copy their own key from Campaigns in a separate browser profile. Verify keys directly with each other.</p></section>
  <section class="panel"><h2>Deliverables</h2><p>Use AT URIs in the form at://did:plc:…/app.bsky.feed.post/…</p>
  ${[0, 1, 2].map((i) => field('post' + i, 'Post 0' + (i + 1), m?.posts[i].uri)).join('')}
- <button class="secondary" type="button" id="examples">Fill historical post URIs</button>
+ <button class="secondary" type="button" id="examples">Use sample post URIs</button>
  ${field('goal', 'Minimum net increase in likes + reposts', m?.minimumNet ?? 1, 'number')}</section>
- <section class="panel"><h2>Measurement windows</h2><p>Local time · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Each window lasts five minutes. Each set of three proofs must fall within 120 seconds.</p>
+ <section class="panel"><h2>Measurement windows</h2><p>Local time · ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}. Each window lasts five minutes. Within each window, the first and last captures must be no more than two minutes apart.</p>
  <div class="grid">${phases.map((p, i) => field(p, (i ? 'Closing' : 'Opening') + ' start', dateLocal(m?.windowsUtc[p].startInclusive ?? now + (i ? 60 : 15) * 60000), 'datetime-local')).join('')}</div>
  <p>Saving a revision clears previous approvals. Drafts are stored only on this local server.</p>
- <button id="save">Resolve posts &amp; save draft →</button><p id="error" role="alert"></p></section></form>`
+ <button id="save">Save draft →</button><p id="error" role="alert"></p></section></form>`
   $('#copyKey').type = 'button'
   bindKey()
   listen('#examples', async () => {
@@ -225,9 +225,15 @@ async function campaign(id) {
     'CLOSING_CAPTURE',
     'RECONCILED',
   ]
+  const stateLabel = (state) =>
+    ({
+      AGREEMENT_PENDING: 'Awaiting signatures',
+      OPENING_CAPTURE: 'Capturing opening measurements',
+      CLOSING_CAPTURE: 'Capturing closing measurements',
+    })[state] ?? state.toLowerCase().replaceAll('_', ' ')
   app.innerHTML =
     title(
-      'Revision ' + m.revision + ' · ' + c.state.replaceAll('_', ' '),
+      'Revision ' + m.revision + ' · ' + stateLabel(c.state),
       m.title,
       'Target +' +
         fmt(m.minimumNet) +
@@ -238,19 +244,19 @@ async function campaign(id) {
  ${editable && c.state === 'DRAFT' ? '<button id="send">Request confirmations</button>' : ''}
  ${c.pending ? '<button id="share">Copy review link</button>' : ''}
  ${c.outcome ? '<button id="result">Review ' + esc(c.outcome.decision) + ' →</button>' : ''}</div>
- <div class="timeline">${names.map((s, i) => '<span class="' + (i <= names.indexOf(c.state) ? 'on' : '') + '">' + s.toLowerCase().replaceAll('_', ' ') + '</span>').join('')}</div>
+ <div class="timeline">${names.map((s, i) => '<span class="' + (i <= names.indexOf(c.state) ? 'on' : '') + '">' + stateLabel(s) + '</span>').join('')}</div>
  <div class="grid">${roles
    .map(
      (
        r,
      ) => `<div class="panel">${label(r === 'brand' ? 'Sponsor' : 'Creator')}<h3>${esc(m.parties[r].name)}</h3>
- <p>${c.confirmations[r] ? 'Confirmed · key signature' : 'Awaiting confirmation'}</p>${details('Public key', m.parties[r].key)}
- ${c.state === 'AGREEMENT_PENDING' && !c.confirmations[r] && m.parties[r].key === key.publicKey ? '<button data-sign="' + r + '">Sign these terms as ' + r + '</button>' : ''}</div>`,
+ <p>${c.confirmations[r] ? 'Confirmed' : 'Awaiting confirmation'}</p>${details('Public key', m.parties[r].key)}
+ ${c.state === 'AGREEMENT_PENDING' && !c.confirmations[r] && m.parties[r].key === key.publicKey ? '<button data-sign="' + r + '">Sign as ' + (r === 'brand' ? 'sponsor' : 'creator') + '</button>' : ''}</div>`,
    )
    .join('')}</div>
- <p>Signing records approval of this exact manifest by the displayed browser key. Legal identity and control of posts require separate checks. Share the private review link only with intended participants on this local server.</p>
+ <p>Signing approves the displayed terms with this browser key. Verify legal identity and control of the posts separately. Share the local review link only with the intended participants.</p>
  <section class="panel"><h2>Evidence · ${c.proofs.length}/6</h2>
- ${['UNRESOLVED', 'EXPIRED'].includes(c.state) ? '<p>Capture incomplete. No obligation can be authorized.</p>' : ''}
+ ${['UNRESOLVED', 'EXPIRED'].includes(c.state) ? '<p>Capture is incomplete. Telldue cannot determine whether the target was met.</p>' : ''}
  ${phases
    .map(
      (p) =>
@@ -272,7 +278,7 @@ async function campaign(id) {
          .join(''),
    )
    .join('')}
- <p>Maximum phase spread '+m.maximumPhaseSpreadMs/1000+' seconds. Capture requires the local operator.</p><p>Campaign ID · <code>${esc(m.id)}</code></p>
+ <p>Within each window, the first and last captures must be no more than ${m.maximumPhaseSpreadMs / 1000} seconds apart. Capture requires the local operator.</p><p>Campaign ID · <code>${esc(m.id)}</code></p>
  ${details('Manifest · ' + short(version), canonical(m))}${details('SHA-256', version)}</section>`
   listen('#refresh', () => campaign(id))
   listen('#send', async () => {
@@ -327,9 +333,9 @@ async function route() {
     if (v !== view) return
     app.innerHTML =
       title(
-        'Unable to open',
-        'Check this record',
-        'The local server or campaign may be unavailable. Refresh to try again.',
+        '',
+        'Record unavailable',
+        'Check that the local server is running, then reopen the campaign.',
       ) + link('#campaigns', 'Back to campaigns')
   }
 }

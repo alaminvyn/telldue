@@ -54,8 +54,12 @@ const html = template
   )
   .replace('<a href="#campaigns">Campaigns</a>', '')
   .replace(
+    'Agree on sponsorship terms, measure three public Bluesky posts and independently review signed Primus evidence.',
+    'Verify signed Primus evidence for a historical Bluesky sponsorship test or import an evidence bundle.',
+  )
+  .replace(
     /<a href="#new" class="btn compact">.*?<\/a>/,
-    '<a href="#exercise" class="btn compact">View evidence <span>↗</span></a>',
+    '<a href="#exercise" class="btn compact">View historical evidence <span>↗</span></a>',
   )
 if (
   html.includes('src="/app.js"') ||

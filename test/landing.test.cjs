@@ -28,7 +28,7 @@ async function render(response = validResponse, reviewEvidence = review) {
 
 function assertCard(card, status, count, net, goal) {
   assert.ok(card.includes("<strong>" + status + "</strong>"));
-  assert.ok(card.includes("Signed proofs<b>" + count + " / 6</b>"));
+  assert.ok(card.includes("Verified proofs<b>" + count + " / 6</b>"));
   assert.ok(card.includes("Net engagement<b>" + net + "</b>"));
   assert.ok(card.includes("Target<b>" + goal + "</b>"));
 }

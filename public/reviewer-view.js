@@ -54,12 +54,12 @@ const link = (href, text, cls = 'btn') =>
 function title(kicker, name, description = '') {
   return (
     '<section class="heading">' +
-    label(kicker) +
+    (kicker ? label(kicker) : '') +
     '<h1>' +
     esc(name) +
-    '</h1><p>' +
-    esc(description) +
-    '</p></section>'
+    '</h1>' +
+    (description ? '<p>' + esc(description) + '</p>' : '') +
+    '</section>'
   )
 }
 async function historical() {
@@ -118,17 +118,17 @@ async function home(v) {
     .sort((a, b) => a.index - b.index)
   app.innerHTML = `<section class="hero"><div class="pitch"><div class="eyebrow"><i></i> Sponsorship reconciliation</div>
  <h1>Verified<br>performance.<br><em>Clear obligations.</em></h1>
- <p>${reviewerOnly ? 'Verify a historical campaign or import signed evidence. This reviewer checks proofs in your browser.' : 'Agree on a target. Measure real Bluesky engagement. Give both sides a signed record of what changed.'}</p>
- <div class="actions">${reviewerOnly ? link('#review', 'Verify a bundle <span>↗</span>') : link('#new', 'Create campaign <span>↗</span>')}${link('#exercise', 'Explore evidence <span>→</span>', 'textlink')}</div>
+ <p>${reviewerOnly ? 'Verify a historical campaign or import signed evidence. This reviewer checks proofs in your browser.' : 'Agree on a target for three Bluesky posts and verify changes in reported likes and reposts.'}</p>
+ <div class="actions">${reviewerOnly ? link('#review', 'Verify a bundle <span>↗</span>') : link('#new', 'Create campaign <span>↗</span>')}${link('#exercise', 'View historical evidence <span>→</span>', 'textlink')}</div>
  </div><div class="art">${ribbons()}
  <div class="feeds">${opening.map(({ index, likeCount }) => `<a class="feed" href="#exercise/${index}"><b>0${index + 1}</b><div>Post 0${index + 1}<small>${fmt(likeCount)} likes</small></div><i></i></a>`).join('')}</div>
- <a class="receipt" href="#exercise"><div class="split"><img src="/logo-light.svg" width="36" alt=""><small>HISTORICAL TEST</small></div>
- <h2>Campaign<br>statement</h2>
- <div class="ledger"><div>Signed proofs<b>${result?.rows.length ?? 0} / 6</b></div><div>Net engagement<b>${decided ? esc(result.net) : '—'}</b></div><div>Target<b>${decided ? '+' + fmt(result.goal) : '—'}</b></div></div>
+ <a class="receipt" href="#exercise"><div class="split"><img src="/logo-light.svg" width="36" alt=""><small>TEST CAMPAIGN</small></div>
+ <h2>Campaign<br>result</h2>
+ <div class="ledger"><div>Verified proofs<b>${result?.rows.length ?? 0} / 6</b></div><div>Net engagement<b>${decided ? esc(result.net) : '—'}</b></div><div>Target<b>${decided ? '+' + fmt(result.goal) : '—'}</b></div></div>
  <div class="split seal"><strong>${status}</strong><span>↗</span></div></a>
- <div class="artcaption">THREE POSTS &nbsp; / &nbsp; TWO WINDOWS &nbsp; / &nbsp; ONE OUTCOME</div></div></section>
- <section class="strip"><span>Evidence by <b>Primus zkTLS</b></span><span>Source <b>Bluesky AppView</b></span><span>Review <b>Wallet-free</b></span></section>
- <section class="below"><h2>One record for both sides.</h2>${steps()}</section>`
+ </div></section>
+ <section class="strip"><span>Evidence by <b>Primus zkTLS</b></span><span>Source <b>Bluesky AppView</b></span></section>
+ <section class="below"><h2>Campaign workflow</h2>${steps()}</section>`
 }
 function steps() {
   return (
@@ -136,7 +136,7 @@ function steps() {
     [
       [
         'Agree',
-        'Pin three posts, the measurement windows and one net engagement target. Both participants sign the same terms.',
+        'Both participants sign the same terms covering three posts, two measurement windows, and a target.',
       ],
       [
         'Measure',
@@ -180,7 +180,7 @@ function details(name, value) {
 function drawEvidence(data, r, index = 0) {
   const m = data.manifest
   const caption = r.historical
-    ? 'Historical exercise · Fictional participants'
+    ? 'Historical test campaign'
     : 'Imported agreement · Key confirmations'
   const completed = r.decision === 'completed',
     missing = r.decision === 'unresolved'
@@ -199,12 +199,12 @@ function drawEvidence(data, r, index = 0) {
       caption,
       m.title || 'Bluesky sponsorship review',
       r.historical
-        ? '17 Dec 2026 · Genuine Primus evidence from a test campaign. No commercial agreement.'
+        ? '17 Dec 2026 · Genuine Primus proofs. The participants were fictional and no commercial agreement was in force.'
         : 'Check the signing keys with the participants before relying on this record.',
     ) +
     `<div class="actions"><button id="download">Download bundle ↓</button><button class="secondary" id="recheck">Reverify proofs</button><a id="import-another" class="textlink" href="#review">Import another</a></div>
  <section class="statement ${r.decision}"><div>${label('Reconciliation')}<h2>${completed ? 'Completed' : missing ? 'Unresolved' : 'Shortfall'}</h2>
- <p>${missing ? 'Waiting for the full set of valid proofs.' : completed ? 'Net engagement met the agreed target.' : 'Net engagement fell below the agreed target.'}</p></div>
+ <p>${missing ? 'This bundle is missing one or more required proofs.' : completed ? 'Net engagement met the agreed target.' : 'Net engagement fell below the agreed target.'}</p></div>
  <div>${label('Net engagement')}<strong>${missing ? '—' : esc(r.net)}</strong><span> / +${fmt(goal)} goal</span></div>
  <div>${label('Signatures verified')}<strong>${r.rows.length} / 6</strong><div class="progress">${[0, 1, 2, 3, 4, 5].map((i) => '<i class="' + (i < r.rows.length ? 'filled' : '') + '"></i>').join('')}</div></div></section>
  <section class="comparison"><h2>Measurement timeline</h2>
@@ -237,9 +237,9 @@ function drawEvidence(data, r, index = 0) {
          })
    })
    .join('')}</div></div>
- <h3>Calculation &amp; agreement</h3><p>${missing ? 'All six proofs are required.' : totals[1] + ' closing − ' + totals[0] + ' opening = ' + esc(r.net) + ' net likes and reposts. Target ≥ ' + fmt(goal) + '.'}</p>
- ${details('SHA-256 · ' + short(r.manifestDigest), r.manifestDigest)}${details('Canonical manifest', canonical(m))}${details('Participant confirmations', r.historical ? 'Fictional exercise only' : data.confirmations)}
- <p>Primus signs the reported counters. Cached data, attribution and engagement quality remain limitations. ${link('#guide', 'Review trust assumptions', 'textlink')}</p></section>`
+ <h3>Calculation and campaign terms</h3><p>${missing ? 'All six proofs are required.' : totals[1] + ' closing − ' + totals[0] + ' opening = ' + esc(r.net) + ' net likes and reposts. Target ≥ ' + fmt(goal) + '.'}</p>
+ ${details('SHA-256 · ' + short(r.manifestDigest), r.manifestDigest)}${details('Canonical manifest', canonical(m))}${details('Participant confirmations', r.historical ? 'No participant confirmations. This historical test used fictional participants.' : data.confirmations)}
+ <p>Primus signs the reported counts. AppView counts may lag. They cannot establish attribution or organic engagement. ${link('#guide', 'Read verification limits', 'textlink')}</p></section>`
   listen('[data-index]', (el) => {
     const y = scrollY
     drawEvidence(data, r, Number(el.dataset.index))
@@ -268,14 +268,14 @@ const fmtOrDash = (n) => (n === undefined ? '—' : fmt(n))
 function importView() {
   app.innerHTML =
     title(
-      'Independent review',
+      '',
       'Verify an evidence bundle',
       reviewerOnly
         ? 'Choose a Telldue JSON bundle. Your browser checks signatures, timing and arithmetic without uploading the file.'
         : 'Choose a Telldue JSON bundle to check the pinned signer, manifest, identities, timing and arithmetic on this local server.',
     ) +
-    '<section class="panel"><label>Evidence bundle · up to 145 KB<input type="file" id="file" accept=".json,application/json"></label><p id="fileStatus" role="alert"></p>' +
-    link('#exercise', 'Open the historical six-proof exercise →', 'textlink') +
+    '<section class="panel"><label>Evidence JSON · up to 145 KB<input type="file" id="file" accept=".json,application/json"></label><p id="fileStatus" role="alert"></p>' +
+    link('#exercise', 'View historical evidence →', 'textlink') +
     '</section>'
   let selection = 0
   $('#file').onchange = async (e) => {
@@ -292,24 +292,22 @@ function importView() {
     } catch {
       if (!stillCurrent()) return
       $('#fileStatus').textContent =
-        'Unresolved. Check the bundle format, signatures and file size. No decision can be issued.'
+        'Unresolved. Use a Telldue JSON file up to 145 KB and check that it has not been edited.'
     }
   }
 }
 function guide() {
   app.innerHTML =
     title(
-      'Trust model',
-      'How Telldue works',
-      'Every campaign compares two signed measurements of the same three public records.',
+      '',
+      'How verification works',
     ) +
-    steps() +
     '<section class="panel"><h2>Reading the result</h2><p>Add each post’s change in likes and reposts, including decreases. At or above the target means completed. Below target means shortfall. Incomplete or invalid evidence leaves the result unresolved.</p><h3>What to verify</h3><p>Check participant public keys through a separate channel. Browser signatures establish control of those keys. They cannot establish legal identity or commercial authority.</p><p>We trust the pinned Primus attestor and Bluesky AppView. Cached totals may lag changes. Signed capture timestamps depend on client timing. Counts cannot establish who engaged, why they engaged, or whether an interaction was authentic.</p><p>' +
     (reviewerOnly
       ? 'This site reviews evidence in your browser. It does not collect live proofs or sign agreements.'
       : 'Imported bundles stay on this local server during verification. For independent offline review use the command in the reviewer guide.') +
     ' No wallet is required.</p>' +
-    link('#exercise', 'Inspect the genuine exercise →') +
+    link('#exercise', 'View historical evidence →') +
     '</section>'
 }
 $('#menu').onclick = () =>

@@ -24,11 +24,8 @@ async function route() {
   } catch {
     if (current === view)
       app.innerHTML =
-        title(
-          'Unresolved',
-          'Evidence unavailable',
-          'The browser could not verify this evidence.',
-        ) + link('#review', 'Import a bundle')
+        title('', 'Evidence could not be verified') +
+        link('#review', 'Import a bundle')
   }
 }
 window.onhashchange = async () => {

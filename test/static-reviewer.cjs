@@ -79,7 +79,10 @@ async function run() {
             .count(),
           0,
         )
-        await page.getByRole('link', { name: /Explore evidence/ }).click()
+        await page
+          .getByRole('main')
+          .getByRole('link', { name: /View historical evidence/ })
+          .click()
         await page
           .getByRole('heading', { name: 'Shortfall', exact: true })
           .waitFor()
@@ -111,13 +114,11 @@ async function run() {
         await context.setOffline(true)
         const importFile = async (bytes) => {
           await page.locator('#import-another').click()
-          await page
-            .locator('#file')
-            .setInputFiles({
-              name: 'proof.json',
-              mimeType: 'application/json',
-              buffer: Buffer.from(bytes),
-            })
+          await page.locator('#file').setInputFiles({
+            name: 'proof.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from(bytes),
+          })
         }
         const cases = [
           ['malformed', '{'],
@@ -151,27 +152,23 @@ async function run() {
         for (const [, value] of cases) {
           if (!(await page.locator('#file').count())) await importFile(value)
           else
-            await page
-              .locator('#file')
-              .setInputFiles({
-                name: 'proof.json',
-                mimeType: 'application/json',
-                buffer: Buffer.from(value),
-              })
+            await page.locator('#file').setInputFiles({
+              name: 'proof.json',
+              mimeType: 'application/json',
+              buffer: Buffer.from(value),
+            })
           await page
             .getByRole('alert')
             .filter({ hasText: 'Unresolved' })
             .waitFor()
         }
-        await page
-          .locator('#file')
-          .setInputFiles({
-            name: 'proof.json',
-            mimeType: 'application/json',
-            buffer: Buffer.from(
-              JSON.stringify({ ...example, proofs: example.proofs.slice(1) }),
-            ),
-          })
+        await page.locator('#file').setInputFiles({
+          name: 'proof.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from(
+            JSON.stringify({ ...example, proofs: example.proofs.slice(1) }),
+          ),
+        })
         await page
           .getByRole('heading', { name: 'Unresolved', exact: true })
           .waitFor()
