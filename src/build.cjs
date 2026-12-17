@@ -1,0 +1,17 @@
+const { cpSync, mkdirSync, copyFileSync, readFileSync } = require('node:fs')
+const { review } = require('./verification.cjs')
+const assert = require('node:assert/strict')
+const bundle = JSON.parse(readFileSync('public/historical.json', 'utf8'))
+const r = review(bundle)
+assert.equal(r.historical, true)
+assert.equal(r.decision, 'shortfall')
+assert.equal(r.net, '0')
+require('@primuslabs/zktls-core-sdk/build/Release/primus-zktls-native.node')
+mkdirSync('dist', { recursive: true })
+for (const src of ['public', 'src'])
+  cpSync(src, 'dist/' + src, { recursive: true })
+for (const path of ['package.json', 'package-lock.json'])
+  copyFileSync(path, 'dist/' + path)
+console.log(
+  'Built local Node distribution. Install native dependencies on the target host.',
+)

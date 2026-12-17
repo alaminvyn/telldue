@@ -1,0 +1,11 @@
+# Hosting assessment
+
+The verified build target is a single trusted Node 24 host with durable local storage. The build checks the native binding and historical evidence, then packages server source, browser assets and locked dependencies metadata in dist. Install dependencies and compile the binding on the target machine. Preserve the font license in distributed copies. The macOS arm64 build loads successfully. The SDK also ships a Linux x86-64 shared library. Its operating-system linkage, outbound TLS and WebSocket operation require target-host validation. The native add-on alone is insufficient. Keep its dynamic library and Node ABI compatible.
+
+The full application is blocked for direct Vercel hosting. Functions provide a read-only filesystem and temporary scratch space. The SQLite ledger and its replay protections require persistent storage. A managed transactional datastore or a separate durable operator host would be required. The current HTTP listener and interactive operator also require adaptation. Keep Primus credentials solely on the operator. A public reviewer should need no secrets. [Vercel runtimes](https://vercel.com/docs/functions/runtimes)
+
+The local SDK package is about 40 MB. The function limit is 250 MB uncompressed including dependencies. A phase can take three 95-second SDK calls plus setup and quota checks, which can exceed the Hobby 300-second ceiling. No target Linux function build or execution is certified. [Function limits](https://vercel.com/docs/functions/limitations)
+
+Hobby permits personal or non-commercial use. A genuinely non-commercial demonstration requires confirmation of actual purpose and applicable program terms before publication. Free hosting for the complete service remains unverified. [Vercel terms, section 4](https://vercel.com/legal/terms)
+
+The dependency check replaced a vulnerable transitive WebSocket version with ws 8.23.3. The final npm runtime audit counted 15 low-severity findings in the pinned dependency tree, including the ethers v5 signing stack. Reassess upstream updates before production. The local release has no public identity provider, hosted authorization boundary, managed backups or unattended scheduler. Keep it loopback-only.
